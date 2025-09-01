@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Skyline Cafe & Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header admin-header">
+        <div class="logo">Skyline Cafe & Restaurant</div>
+        <div class="tagline">Admin Dashboard</div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="nav-logo">Skyline</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="booking.html">Bookings</a></li>
+                <li><a href="admin.html" class="order-link active">Admin</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section class="section admin-section">
+            <h2 class="section-title">📊 Table Booking Dashboard</h2>
+            <p class="admin-intro">
+                Monitor all table reservations and customer information in real-time.
+            </p>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <i class="fas fa-calendar-check"></i>
+                    <h3 id="totalBookings">0</h3>
+                    <p>Total Bookings</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-users"></i>
+                    <h3 id="totalGuests">0</h3>
+                    <p>Total Guests</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-clock"></i>
+                    <h3 id="todayBookings">0</h3>
+                    <p>Today's Bookings</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-star"></i>
+                    <h3 id="pendingBookings">0</h3>
+                    <p>Pending</p>
+                </div>
+            </div>
+
+            <h3 class="section-title">📊 Notification Statistics</h3>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <i class="fas fa-bell"></i>
+                    <h3 id="totalNotifications">0</h3>
+                    <p>Total Notifications</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-mobile-alt"></i>
+                    <h3 id="smsNotifications">0</h3>
+                    <p>SMS Sent</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-envelope"></i>
+                    <h3 id="emailNotifications">0</h3>
+                    <p>Emails Sent</p>
+                </div>
+                <div class="stat-card">
+                    <i class="fas fa-desktop"></i>
+                    <h3 id="browserNotifications">0</h3>
+                    <p>Browser Notifications</p>
+                </div>
+            </div>
+
+            <div class="admin-controls">
+                <button id="refreshBtn" class="cta-button">
+                    <i class="fas fa-sync-alt"></i> Refresh Data
+                </button>
+                <button id="exportBtn" class="cta-button secondary">
+                    <i class="fas fa-download"></i> Export Bookings
+                </button>
+                <button id="clearBtn" class="cta-button danger">
+                    <i class="fas fa-trash"></i> Clear All
+                </button>
+                <button id="logoutBtn" class="cta-button danger">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+
+            <div class="emailjs-config-container">
+                <h3>📧 Email Configuration (EmailJS)</h3>
+                <div class="config-form">
+                    <div class="form-group">
+                        <label for="emailjsServiceId">Service ID:</label>
+                        <input type="text" id="emailjsServiceId" placeholder="Enter EmailJS Service ID" class="config-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailjsTemplateId">Template ID:</label>
+                        <input type="text" id="emailjsTemplateId" placeholder="Enter EmailJS Template ID" class="config-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="emailjsUserId">User ID:</label>
+                        <input type="text" id="emailjsUserId" placeholder="Enter EmailJS User ID" class="config-input">
+                    </div>
+                    <div class="config-buttons">
+                        <button id="saveEmailJSConfigBtn" class="cta-button">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                        <button id="testEmailJSConfigBtn" class="cta-button secondary">
+                            <i class="fas fa-paper-plane"></i> Test Email
+                        </button>
+                        <button id="loadEmailJSConfigBtn" class="cta-button secondary">
+                            <i class="fas fa-download"></i> Load Config
+                        </button>
+                    </div>
+                    <div id="emailjsConfigStatus" class="config-status"></div>
+                </div>
+            </div>
+
+            <div class="bookings-table-container">
+                <h3>Recent Bookings</h3>
+                <div class="table-filters">
+                    <input type="text" id="searchInput" placeholder="Search bookings..." class="search-input">
+                    <select id="statusFilter" class="status-filter">
+                        <option value="">All Status</option>
+                        <option value="confirmed">Confirmed</option>
+                        <option value="pending">Pending</option>
+                        <option value="cancelled">Cancelled</option>
+                    </select>
+                </div>
+                <div class="bookings-table" id="bookingsTable">
+                    <div class="loading-state">
+                        <h3>Loading bookings...</h3>
+                        <p>Please wait while we fetch the data.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-notifications-container">
+                <h3>Customer Notifications 📧</h3>
+                <div class="notification-filters">
+                    <select id="notificationStatusFilter" class="status-filter">
+                        <option value="">All Notifications</option>
+                        <option value="unread">Unread</option>
+                        <option value="read">Read</option>
+                    </select>
+                    <button id="markAllReadBtn" class="cta-button secondary small">
+                        <i class="fas fa-check-double"></i> Mark All as Read
+                    </button>
+                </div>
+                <div class="customer-notifications" id="customerNotifications">
+                    <div class="loading-state">
+                        <h3>Loading notifications...</h3>
+                        <p>Please wait while we fetch the data.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Skyline Cafe & Restaurant</h3>
+                <p>Admin Dashboard - Manage your restaurant efficiently.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Actions</h4>
+                <ul>
+                    <li><a href="index.html">View Website</a></li>
+                    <li><a href="booking.html">New Booking</a></li>
+                    <li><a href="admin.html">Dashboard</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <p>For technical support, contact the development team.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Skyline Cafe & Restaurant. All Rights Reserved.</p>
+            <p>Admin Access Only</p>
+        </div>
+    </footer>
+
+            <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+            <script src="notification-service.js"></script>
+            <script src="admin-script.js"></script>
+</body>
+</html>

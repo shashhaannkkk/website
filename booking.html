@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book a Table | Skyline Cafe & Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header booking-header">
+        <div class="logo">Skyline Cafe & Restaurant</div>
+        <div class="tagline">Reserve Your Perfect Spot</div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="nav-logo">Skyline</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#menu">Menu</a></li>
+                <li><a href="index.html#about">About Us</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+                <li><a href="booking.html" class="order-link active">Book a Table</a></li>
+                <li><a href="customer-dashboard.html">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="booking-form-section" class="section">
+            <h2 class="section-title">Table Reservation 🗓️</h2>
+            <p class="booking-intro">
+                Please fill out the form below to secure your table. We will confirm your reservation within 24 hours via email.
+            </p>
+
+            <form id="booking-form" class="booking-form">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="booking-name">Full Name *</label>
+                        <input type="text" id="booking-name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-email">Email Address *</label>
+                        <input type="email" id="booking-email" name="email" required placeholder="Enter your email">
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-phone">Phone Number *</label>
+                        <input type="tel" id="booking-phone" name="phone" required placeholder="Enter your phone number">
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-date">Date *</label>
+                        <input type="date" id="booking-date" name="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-time">Time *</label>
+                        <input type="time" id="booking-time" name="time" required min="10:00" max="21:59">
+                    </div>
+                    <div class="form-group">
+                        <label for="booking-guests">Number of Guests *</label>
+                        <select id="booking-guests" name="guests" required>
+                            <option value="">Select number of guests...</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 Persons</option>
+                            <option value="3">3 Persons</option>
+                            <option value="4">4 Persons</option>
+                            <option value="5">5 Persons</option>
+                            <option value="6">6+ Persons</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group full-width">
+                    <label for="booking-notes">Special Requests (Optional)</label>
+                    <textarea id="booking-notes" name="notes" rows="4" placeholder="Any special requests or dietary requirements..."></textarea>
+                </div>
+
+                <div class="button-container full-width">
+                    <button type="submit" class="cta-button booking-submit-btn">
+                        <i class="fas fa-calendar-check"></i> Confirm Reservation
+                    </button>
+                    <p id="booking-status" class="form-status"></p>
+                </div>
+            </form>
+        </section>
+
+        <section class="section info-section">
+            <h3 class="section-title">Reservation Information ℹ️</h3>
+            <div class="info-grid">
+                <div class="info-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>Operating Hours</h4>
+                    <p>10:00 AM - 10:00 PM</p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-phone"></i>
+                    <h4>Call Us</h4>
+                    <p><a href="tel:+918687606518">+91 8687606518</a></p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email Us</h4>
+                    <p><a href="mailto:Krshnathegods@gmail.com">Krshnathegods@gmail.com</a></p>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Location</h4>
+                    <p>80 ft. Road, Barra-2, Kanpur</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Skyline Cafe & Restaurant</h3>
+                <p>Delicious food with stunning views in the heart of Kanpur.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html#menu">Menu</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                    <li><a href="booking.html">Book Table</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Tripadvisor"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Skyline Cafe & Restaurant. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color: #e74c3c;"></i> for Kanpur</p>
+        </div>
+    </footer>
+
+    <script src="booking-script.js"></script>
+</body>
+</html>

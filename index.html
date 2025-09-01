@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Skyline Cafe & Restaurant in Kanpur - Delicious food with stunning views. Best pasta, pizza, burgers and more at 80 ft. Road, Barra-2.">
+    <meta name="keywords" content="restaurant, cafe, food, kanpur, pasta, pizza, burgers, dining">
+    <meta name="author" content="Skyline Cafe & Restaurant">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Skyline Cafe & Restaurant - Kanpur">
+    <meta property="og:description" content="Delicious food with stunning views in Kanpur">
+    <meta property="og:type" content="website">
+    <title>Skyline Cafe & Restaurant - Best Food in Kanpur</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍽️</text></svg>">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#e74c3c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Skyline Cafe">
+</head>
+<body>
+    <header class="main-header">
+        <div class="logo">Skyline Cafe & Restaurant</div>
+        <div class="tagline">Delicious Food with a Stunning View</div>
+        <a href="#menu" class="cta-button">Explore Our Menu</a>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <span class="nav-logo">Skyline</span>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle mobile menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">About Us</a></li>
+                                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="booking.html" class="order-link">Book a Table</a></li>
+                            <li><a href="customer-dashboard.html" class="customer-link">My Bookings</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section id="home" class="section hero-section">
+            <div class="hero-content">
+                <h2 class="section-title">Welcome to Skyline</h2>
+                <p class="hero-text">
+                    Experience the perfect blend of delicious cuisine and warm hospitality in the heart of Kanpur.
+                </p>
+            </div>
+        </section>
+
+        <section id="about" class="section">
+            <h2 class="section-title">About Us ☕️</h2>
+            <p class="about-text">
+                Nestled on the bustling 80 ft. Road in Kanpur, Skyline Cafe & Restaurant is more than just a place to eat; it's an experience. We pride ourselves on serving a fusion of comforting classics and innovative dishes, all prepared with the freshest ingredients. Our mission is to create a welcoming atmosphere where you can relax, enjoy great food, and make lasting memories with friends and family.
+            </p>
+        </section>
+
+        <section id="menu" class="section">
+            <h2 class="section-title">Our Menu 🍽️</h2>
+            <p class="menu-intro">
+                Explore our curated selection of delicious food and beverages. From our signature pastas and pizzas to our quick and tasty bites, we have something to satisfy every craving. Our menu is regularly updated with new and exciting specials!
+            </p>
+            
+            <div id="dynamic-menu-container">
+                <div class="loading-state">
+                    <h3>Loading menu...</h3>
+                    <p>Please wait while we fetch today's specials.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section">
+            <h2 class="section-title">Get in Touch 📞</h2>
+            <div class="contact-content">
+                <div class="contact-info-block">
+                    <h3>Contact Details</h3>
+                    <p><strong>Phone:</strong> <a href="tel:+918687606518">+91 8687606518</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:Krshnathegods@gmail.com">Krshnathegods@gmail.com</a></p>
+                    <p><strong>Timing:</strong> 10 AM to 10 PM</p>
+                    <p><strong>Address:</strong> 80 ft. Road, Barra-2, Kanpur</p>
+                </div>
+                
+                <form id="contact-form" class="contact-form">
+                    <h3>Send Us a Message</h3>
+                    <div class="form-group">
+                        <label for="name">Your Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Your Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="cta-button submit-btn">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                    <p id="form-status" class="form-status"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="online-order" class="section call-to-action-section">
+            <div class="content">
+                <h2 class="section-title inverted animate">Ready to Order?</h2>
+                <p class="call-to-action-text animate">Get your favorite Skyline dishes delivered straight to your door. Fast, easy, and delicious.</p>
+                <a href="booking.html" class="cta-button inverted-cta animate">Book Your Table!</a>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Skyline Cafe & Restaurant</h3>
+                <p>Delicious food with stunning views in the heart of Kanpur.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                    <li><a href="booking.html">Book Table</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Connect With Us</h4>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="#" aria-label="Tripadvisor"><i class="fab fa-tripadvisor"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Skyline Cafe & Restaurant. All Rights Reserved.</p>
+            <p>Crafted with <i class="fas fa-heart" style="color: #e74c3c;"></i> for Kanpur</p>
+        </div>
+    </footer>
+    
+    <a href="#" class="back-to-top" id="backToTop" aria-label="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <script src="app.js"></script>
+</body>
+</html>

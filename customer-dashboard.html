@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Bookings | Skyline Cafe & Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header class="main-header customer-header">
+        <div class="logo">Skyline Cafe & Restaurant</div>
+        <div class="tagline">My Bookings & Notifications</div>
+    </header>
+    
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <a href="index.html" class="nav-logo">Skyline</a>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="booking.html">Book a Table</a></li>
+                <li><a href="customer-dashboard.html" class="order-link active">My Bookings</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <main class="container">
+        <section class="section customer-section">
+            <h2 class="section-title">📋 My Table Bookings</h2>
+            <p class="customer-intro">
+                Check the status of your table reservations and view any notifications from us.
+            </p>
+
+            <div class="customer-search">
+                <input type="text" id="customerSearchInput" placeholder="Search by your name or email..." class="search-input">
+                <button id="searchBtn" class="cta-button">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+
+            <div class="my-bookings-container">
+                <h3>My Reservations</h3>
+                <div id="myBookings" class="my-bookings">
+                    <div class="loading-state">
+                        <h3>Searching for your bookings...</h3>
+                        <p>Please enter your name or email to find your reservations.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="customer-notifications-container">
+                <h3>Notifications from Skyline 📧</h3>
+                <div id="customerNotifications" class="customer-notifications">
+                    <div class="no-notifications">
+                        <i class="fas fa-bell-slash"></i>
+                        <h3>No Notifications Yet</h3>
+                        <p>We'll send you notifications about your booking status here.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Skyline Cafe & Restaurant</h3>
+                <p>Check your table reservations and stay updated.</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Actions</h4>
+                <ul>
+                    <li><a href="index.html">View Website</a></li>
+                    <li><a href="booking.html">Book New Table</a></li>
+                    <li><a href="customer-dashboard.html">My Bookings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Need Help?</h4>
+                <p>Contact us for any booking-related questions.</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Skyline Cafe & Restaurant. All Rights Reserved.</p>
+            <p>Customer Portal</p>
+        </div>
+    </footer>
+
+    <script src="customer-dashboard.js"></script>
+</body>
+</html>

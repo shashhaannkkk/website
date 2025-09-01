@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Access | Skyline Cafe & Restaurant</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .admin-access-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+        
+        .admin-access-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .admin-access-logo {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+        
+        .admin-access-title {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+        
+        .admin-access-subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .admin-access-form {
+            text-align: left;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            box-sizing: border-box;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(52, 73, 94, 0.1);
+        }
+        
+        .admin-access-btn {
+            width: 100%;
+            padding: 1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+        
+        .admin-access-btn:hover {
+            background: #2c3e50;
+            transform: translateY(-2px);
+        }
+        
+        .admin-access-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .access-error {
+            background: #fee;
+            color: #c0392b;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #c0392b;
+            display: none;
+        }
+        
+        .access-success {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #28a745;
+            display: none;
+        }
+        
+        .back-to-home {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .back-to-home a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .back-to-home a:hover {
+            color: var(--secondary);
+        }
+        
+        @media (max-width: 768px) {
+            .admin-access-card {
+                padding: 2rem;
+                margin: 20px;
+            }
+            
+            .admin-access-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-access-container">
+        <div class="admin-access-card">
+            <div class="admin-access-logo">🍽️</div>
+            <h1 class="admin-access-title">Admin Access</h1>
+            <p class="admin-access-subtitle">Enter your credentials to access the admin dashboard</p>
+            
+            <form id="adminAccessForm" class="admin-access-form">
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" name="password" placeholder="Enter admin password" required>
+                </div>
+                
+                <button type="submit" id="accessBtn" class="admin-access-btn">
+                    <i class="fas fa-lock"></i> Access Dashboard
+                </button>
+            </form>
+            
+            <div id="accessError" class="access-error">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="errorMessage">Invalid password. Please try again.</span>
+            </div>
+            
+            <div id="accessSuccess" class="access-success">
+                <i class="fas fa-check-circle"></i>
+                <span>Access granted! Redirecting to admin dashboard...</span>
+            </div>
+            
+            <div class="back-to-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> Back to Homepage
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const adminAccessForm = document.getElementById('adminAccessForm');
+            const adminPassword = document.getElementById('adminPassword');
+            const accessBtn = document.getElementById('accessBtn');
+            const accessError = document.getElementById('accessError');
+            const accessSuccess = document.getElementById('accessSuccess');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Admin password (in production, this should be stored securely)
+            const ADMIN_PASSWORD = 'skyline2025';
+            
+            // Check if already authenticated
+            if (localStorage.getItem('skylineAdminAuthenticated') === 'true') {
+                redirectToAdmin();
+                return;
+            }
+            
+            adminAccessForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const password = adminPassword.value.trim();
+                
+                if (!password) {
+                    showError('Please enter the admin password.');
+                    return;
+                }
+                
+                // Disable button and show loading
+                accessBtn.disabled = true;
+                accessBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
+                
+                // Simulate verification delay
+                await new Promise(resolve => setTimeout(resolve, 1000));
+                
+                if (password === ADMIN_PASSWORD) {
+                    // Success - authenticate and redirect
+                    localStorage.setItem('skylineAdminAuthenticated', 'true');
+                    localStorage.setItem('skylineAdminLoginTime', new Date().toISOString());
+                    
+                    showSuccess();
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        redirectToAdmin();
+                    }, 2000);
+                    
+                } else {
+                    // Failed - show error
+                    showError('Invalid admin password. Please try again.');
+                    adminPassword.value = '';
+                    adminPassword.focus();
+                }
+                
+                // Re-enable button
+                accessBtn.disabled = false;
+                accessBtn.innerHTML = '<i class="fas fa-lock"></i> Access Dashboard';
+            });
+            
+            function showError(message) {
+                errorMessage.textContent = message;
+                accessError.style.display = 'block';
+                accessSuccess.style.display = 'none';
+                
+                // Auto-hide after 5 seconds
+                setTimeout(() => {
+                    accessError.style.display = 'none';
+                }, 5000);
+            }
+            
+            function showSuccess() {
+                accessError.style.display = 'none';
+                accessSuccess.style.display = 'block';
+            }
+            
+            function redirectToAdmin() {
+                window.location.href = 'admin.html';
+            }
+            
+            // Focus on password input
+            adminPassword.focus();
+            
+            // Add some security features
+            let loginAttempts = 0;
+            const maxAttempts = 5;
+            
+            // Track failed attempts
+            adminAccessForm.addEventListener('submit', (e) => {
+                if (adminPassword.value.trim() !== ADMIN_PASSWORD) {
+                    loginAttempts++;
+                    
+                    if (loginAttempts >= maxAttempts) {
+                        showError('Too many failed attempts. Please try again later.');
+                        accessBtn.disabled = true;
+                        adminPassword.disabled = true;
+                        
+                        // Re-enable after 10 minutes
+                        setTimeout(() => {
+                            loginAttempts = 0;
+                            accessBtn.disabled = false;
+                            adminPassword.disabled = false;
+                            adminPassword.focus();
+                        }, 600000); // 10 minutes
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
